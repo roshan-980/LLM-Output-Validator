@@ -1,0 +1,24 @@
+{
+  "name": "support_ticket_classification",
+  "description": "Classifies a customer support ticket for routing and priority.",
+  "schemaJson": {
+    "type": "object",
+    "required": ["category", "priority", "summary", "requiresHuman"],
+    "properties": {
+      "category": {
+        "enum": ["billing", "technical", "account", "feature_request", "other"]
+      },
+      "priority": {
+        "enum": ["low", "medium", "high", "urgent"]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 240
+      },
+      "requiresHuman": {
+        "type": "boolean"
+      }
+    }
+  }
+}

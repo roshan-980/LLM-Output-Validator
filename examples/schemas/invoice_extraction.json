@@ -1,0 +1,42 @@
+{
+  "name": "invoice_extraction",
+  "description": "Extracts normalized invoice fields from unstructured invoice text.",
+  "schemaJson": {
+    "type": "object",
+    "required": ["vendorName", "invoiceNumber", "totalAmount", "currency", "lineItems"],
+    "properties": {
+      "vendorName": {
+        "type": "string",
+        "minLength": 2
+      },
+      "invoiceNumber": {
+        "type": "string",
+        "minLength": 1
+      },
+      "totalAmount": {
+        "type": "number",
+        "minimum": 0
+      },
+      "currency": {
+        "enum": ["USD", "EUR", "INR", "GBP"]
+      },
+      "lineItems": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["description", "amount"],
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 2
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  }
+}
