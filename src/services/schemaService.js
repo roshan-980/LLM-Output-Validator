@@ -10,6 +10,14 @@ export const schemaService = {
       throw new AppError(`Invalid JSON schema: ${error.message}`, 400);
     }
 
+    const existingSchema = await prisma.schemaRegistry.findUnique({
+      where: { name: data.name }
+    });
+
+    if (existingSchema) {
+      throw new AppError(`Schema with name "${data.name}" already exists`, 409);
+    }
+
     return prisma.schemaRegistry.create({ data });
   },
 
