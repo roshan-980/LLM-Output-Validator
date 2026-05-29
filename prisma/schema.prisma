@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model SchemaRegistry {
+  id          String       @id @default(uuid())
+  name        String       @unique
+  description String?
+  schemaJson  Json
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  callLogs    CallLog[]
+  failures    FailureLog[]
+}
+
+model CallLog {
+  id                        String          @id @default(uuid())
+  requestId                 String          @unique
+  schemaId                  String
+  model                     String
+  prompt                    String
+  rawResponse               String?
+  parsedOutput              Json?
+  isValid                   Boolean
+  retries                   Int             @default(0)
+  latencyMs                 Int
+  estimatedPromptTokens     Int             @default(0)
+  estimatedCompletionTokens Int             @default(0)
+  createdAt                 DateTime        @default(now())
+  schema                    SchemaRegistry  @relation(fields: [schemaId], references: [id])
+  failures                  FailureLog[]
+}
+
+model FailureLog {
+  id               String          @id @default(uuid())
+  callLogId        String?
+  schemaId         String?
+  attempt          Int
+  errorType        String
+  message          String
+  rawResponse      String?
+  validationErrors Json?
+  createdAt        DateTime        @default(now())
+  callLog          CallLog?        @relation(fields: [callLogId], references: [id])
+  schema           SchemaRegistry? @relation(fields: [schemaId], references: [id])
+}
